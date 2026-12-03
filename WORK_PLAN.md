@@ -1,0 +1,93 @@
+# Work plan, 2026/27 group
+
+The steps of this project for the group that builds it during the 2026/27 academic year: the week of each step, and what each step asks once it opens. The weeks are estimates, not deadlines. Each week's work is also presented in the weekly session and in the forum post after it.
+
+## How to work on a step
+
+1. Bring the latest version of this repository into your fork, so that you start from the solution of the step before ([how](https://github.com/avidaldo/ai/blob/main/pia/setup/git_github.md#keeping-your-fork-up-to-date)).
+2. Create a branch for the step, such as `step-2`, and work on it there. Your fork's `main` then stays a copy of this repository.
+3. If you want feedback, open a pull request from that branch with only that step's files ([how](https://github.com/avidaldo/ai/blob/main/pia/setup/git_github.md#contributing-with-a-pull-request)). Its description says which step it answers and what you are unsure of. Translations, notes and other files of your own stay in your fork. A pull request is voluntary, and it receives feedback.
+
+## Term 1
+
+| Week | Step | State |
+| --- | --- | --- |
+| 23 Nov – 6 Dec | 1 · A first model | Solved in [`00b_a_first_model.ipynb`](00b_a_first_model.ipynb) |
+| 7–13 Dec | 2 · Other models | [Open](#step-2--other-models) |
+| 7–13 Dec | 3 · Choosing without the test set | [Open](#step-3--choosing-without-the-test-set) |
+| 14–20 Dec | 4 · Searching hyperparameters | Opens on Mon 14 Dec |
+| 14 Dec – 7 Jan | 5 · Splitting by time | Opens on Mon 14 Dec, and runs on over Christmas |
+
+Steps 2 and 3 are published ahead of their week, so you can start them now. Their solutions come on Mon 14 Dec, and those of steps 4 and 5 on Fri 8 Jan. After step 5 there are no new steps until February.
+
+## Step 2 · Other models
+
+### Why
+
+The first model tried two models, each with its default settings. Other families of models, and other settings of each, may price homes better. Before anything else changes, find out how far the models alone can go with the same four columns.
+
+### You start from
+
+- `00b_a_first_model.ipynb`: yours, or the solution that comes with this step.
+- The same listings, columns and test set as the first model: Madrid's listings without the one 415 km from the centre; `built_area_m2`, `bedrooms`, `bathrooms` and `dist_city_centre_km`; `train_test_split(test_size=0.2, random_state=42)`.
+
+### Build
+
+A notebook, `01_other_models.ipynb`, that:
+
+- adds a baseline that knows the area: the median price per square metre of the training listings, times each home's area;
+- tries decision trees limited in depth, k-nearest neighbours (with the columns scaled, inside a pipeline), random forests and gradient boosting with XGBoost, each at a few values of its main settings;
+- measures every model by its mean absolute error on the training set and on the test set;
+- ends with a table of the best setting of each family, next to the first model's two models and the baseline.
+
+Add to `requirements.txt` the libraries you use that aren't in it yet, such as XGBoost.
+
+### Done when
+
+- [ ] The notebook runs from top to bottom on the table that `build_dataset.py` builds.
+- [ ] Every model is measured on the same test set as the first model.
+- [ ] For each family, a table shows the training and test errors of each setting, and the text says what changes as the setting grows.
+- [ ] The last table compares the best of each family with the first model's two models and the baseline.
+
+### Study first
+
+[Supervised learning](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/README.md), notebooks 5 to 7 and 9: [random forests](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/algorithms/tree-based/random_forests.ipynb), [gradient boosting](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/algorithms/tree-based/gradient_boosting.ipynb), [XGBoost](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/algorithms/tree-based/xgboost.ipynb) and [k-nearest neighbours](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/algorithms/neighbours/knn.ipynb).
+
+### Pull request (voluntary, for feedback)
+
+From a branch of its own, such as `step-2`, with only `01_other_models.ipynb` and, if you changed it, `requirements.txt`. Its description says that it answers step 2, and what you are unsure of.
+
+## Step 3 · Choosing without the test set
+
+### Why
+
+Step 2 chose the best setting of each family, and the best model of all, by their errors on the test set. The test set is there to say how the chosen model will do on homes it has never seen. Once it has been used to choose, does its number still say that? And how else can a model be chosen?
+
+### You start from
+
+- Your notebook of step 2. Its solution comes on Mon 14 Dec, but this step needs only your own settings and their errors.
+- The same listings, columns and test set as the first model.
+
+### Build
+
+A notebook, `02_choosing_without_the_test_set.ipynb`, that:
+
+- measures what choosing on the test set does to the winner's test error. One way is to cut the test set in two at random, choose on one part and measure the winner on the other, with parts of several sizes;
+- chooses among about a dozen of your settings of step 2, first with a validation set taken from the training listings, then with five-fold cross-validation on the training listings;
+- reports each setting's mean cross-validated error and its spread from one fold to another, and says which differences between settings are larger than that spread;
+- fits the chosen setting on all the training listings and measures it on the test set, once.
+
+### Done when
+
+- [ ] The test set is used once, at the end, for the chosen setting, apart from the measurement of what choosing on it does.
+- [ ] The text says what choosing on the test set did to the numbers of step 2, from a measurement.
+- [ ] The cross-validation table gives each setting's mean error and spread, and the text says which differences the spread supports.
+- [ ] The notebook runs from top to bottom.
+
+### Study first
+
+[Supervised learning](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/README.md), notebooks 11 and 14: [validation and model selection](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/validation_and_model_selection.ipynb) and [cross-validation and hyperparameter search](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/cross_validation_and_search.ipynb), its part on cross-validation.
+
+### Pull request (voluntary, for feedback)
+
+From a branch of its own, such as `step-3`, with only `02_choosing_without_the_test_set.ipynb`. Its description says that it answers step 3, and what you are unsure of.

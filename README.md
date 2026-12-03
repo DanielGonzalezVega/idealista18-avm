@@ -14,7 +14,8 @@ An automated valuation model (AVM) estimates the market value of a property. Ban
 
    The first run downloads the source data, about 14 MB, which can take a few minutes; later runs take less than a minute. The script says what it is doing at each step. `data/` is not versioned: each clone builds its own.
 4. Read [`00a_exploring_the_listings.ipynb`](00a_exploring_the_listings.ipynb): the exploration of the table behind the first model's decisions (which listings, which columns, and why).
-5. Open [`00b_a_first_model.ipynb`](00b_a_first_model.ipynb): it applies those decisions and prepares the columns of a first model. Continue working on it to create your first model.
+5. Read [`00b_a_first_model.ipynb`](00b_a_first_model.ipynb): it applies those decisions and fits a first model, a linear regression and a decision tree, whose errors every later model has to beat.
+6. Continue with the steps of the [work plan](WORK_PLAN.md), which says what each step asks and when it opens.
 
 > [!NOTE]
 > **Optional reading: how the table is built.** [Building the dataset](docs/building-the-dataset/README.md) explains, in two notebooks, what `build_dataset.py` does and why: reading R data files, decoding columns, adding each listing's neighbourhood, checking the data's quality. It is data engineering rather than machine learning: the project starts from the table the script builds, and working on it doesn't require reading this.
