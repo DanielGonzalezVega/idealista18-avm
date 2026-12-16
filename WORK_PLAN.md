@@ -13,12 +13,12 @@ The steps of this project for the group that builds it during the 2026/27 academ
 | Week | Step | State |
 | --- | --- | --- |
 | 23 Nov – 6 Dec | 1 · A first model | Solved in [`00b_a_first_model.ipynb`](00b_a_first_model.ipynb) |
-| 7–13 Dec | 2 · Other models | [Open](#step-2--other-models) |
-| 7–13 Dec | 3 · Choosing without the test set | [Open](#step-3--choosing-without-the-test-set) |
-| 14–20 Dec | 4 · Searching hyperparameters | Opens on Mon 14 Dec |
-| 14 Dec – 7 Jan | 5 · Splitting by time | Opens on Mon 14 Dec, and runs on over Christmas |
+| 7–13 Dec | 2 · Other models | [Open](#step-2--other-models), solved in [`01_other_models.ipynb`](01_other_models.ipynb) |
+| 7–13 Dec | 3 · Choosing without the test set | [Open](#step-3--choosing-without-the-test-set), solved in [`02_choosing_without_the_test_set.ipynb`](02_choosing_without_the_test_set.ipynb) |
+| 21 Dec – 7 Jan | 4 · Searching hyperparameters | Opens on Mon 21 Dec |
+| 21 Dec – 7 Jan | 5 · Splitting by time | Opens on Mon 21 Dec |
 
-Steps 2 and 3 are published ahead of their week, so you can start them now. Their solutions come on Mon 14 Dec, and those of steps 4 and 5 on Fri 8 Jan. After step 5 there are no new steps until February.
+Steps 2 and 3 were published ahead of their week, and their solutions are in the repository. Steps 4 and 5 run over Christmas, and their solutions come on Fri 8 Jan. After step 5 there are no new steps until February.
 
 ## Step 2 · Other models
 
@@ -36,7 +36,7 @@ The first model tried two models, each with its default settings. Other families
 A notebook, `01_other_models.ipynb`, that:
 
 - adds a baseline that knows the area: the median price per square metre of the training listings, times each home's area;
-- tries decision trees limited in depth, k-nearest neighbours (with the columns scaled, inside a pipeline), random forests and gradient boosting with XGBoost, each at a few values of its main settings;
+- tries decision trees limited in depth, k-nearest neighbours (with the columns scaled, inside a pipeline), random forests and gradient boosting with XGBoost, each over a range of values of its main settings wide enough to show where the test error turns up or levels off;
 - measures every model by its mean absolute error on the training set and on the test set;
 - ends with a table of the best setting of each family, next to the first model's two models and the baseline.
 
@@ -46,7 +46,7 @@ Add to `requirements.txt` the libraries you use that aren't in it yet, such as X
 
 - [ ] The notebook runs from top to bottom on the table that `build_dataset.py` builds.
 - [ ] Every model is measured on the same test set as the first model.
-- [ ] For each family, a table shows the training and test errors of each setting, and the text says what changes as the setting grows.
+- [ ] For each family, a table shows the training and test errors of each setting, and the text says, from the table's numbers, what changes as the setting grows.
 - [ ] The last table compares the best of each family with the first model's two models and the baseline.
 
 ### Study first
@@ -65,14 +65,14 @@ Step 2 chose the best setting of each family, and the best model of all, by thei
 
 ### You start from
 
-- Your notebook of step 2. Its solution comes on Mon 14 Dec, but this step needs only your own settings and their errors.
+- Your notebook of step 2, or its solution, `01_other_models.ipynb`.
 - The same listings, columns and test set as the first model.
 
 ### Build
 
 A notebook, `02_choosing_without_the_test_set.ipynb`, that:
 
-- measures what choosing on the test set does to the winner's test error. One way is to cut the test set in two at random, choose on one part and measure the winner on the other, with parts of several sizes;
+- measures what choosing on the test set does to the winner's test error. One way is to cut the test set at random into a part to choose on and a part to measure the winner on, repeat the cut many times, and try parts to choose on of several sizes, from about a hundred homes to half the test set;
 - chooses among about a dozen of your settings of step 2, first with a validation set taken from the training listings, then with five-fold cross-validation on the training listings;
 - reports each setting's mean cross-validated error and its spread from one fold to another, and says which differences between settings are larger than that spread;
 - fits the chosen setting on all the training listings and measures it on the test set, once.
